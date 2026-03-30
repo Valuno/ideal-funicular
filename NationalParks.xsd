@@ -1,56 +1,60 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:simpleType name="PhoneType">
-    <xs:restriction base="xs:string">
-      <xs:pattern value="\d{3}-\d{3}-\d{4}"/>
-    </xs:restriction>
-  </xs:simpleType>
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns="http://venus.sod.asu.edu/WSRepository/xml"
+            targetNamespace="http://venus.sod.asu.edu/WSRepository/xml"
+            elementFormDefault="qualified"
+            attributeFormDefault="unqualified">
 
-  <xs:simpleType name="StateType">
-    <xs:restriction base="xs:string">
-      <xs:length value="2"/>
-      <xs:pattern value="[A-Z]{2}"/>
-    </xs:restriction>
-  </xs:simpleType>
+   <xsd:annotation>
+      <xsd:documentation xml:lang="en">
+         Distributed Software Development National Parks Example
+      </xsd:documentation>
+   </xsd:annotation>
 
-  <xs:simpleType name="ZipType">
-    <xs:restriction base="xs:string">
-      <xs:pattern value="\d{5}"/>
-    </xs:restriction>
-  </xs:simpleType>
+   <xsd:element name="NationalParks" type="NationalParksType"/>
 
-  <xs:simpleType name="RatingType">
-    <xs:restriction base="xs:decimal">
-      <xs:minInclusive value="0.0"/>
-      <xs:maxInclusive value="5.0"/>
-    </xs:restriction>
-  </xs:simpleType>
+   <xsd:complexType name="NationalParksType">
+      <xsd:sequence>
+         <xsd:element name="NationalPark" type="NationalParkDetails" minOccurs="1" maxOccurs="unbounded"/>
+      </xsd:sequence>
+   </xsd:complexType>
 
-  <xs:element name="NationalParks">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element name="NationalPark" maxOccurs="unbounded">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="Name" type="xs:string"/>
-              <xs:element name="Phone" type="PhoneType" minOccurs="1" maxOccurs="unbounded"/>
-              <xs:element name="Address">
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element name="Number" type="xs:positiveInteger"/>
-                    <xs:element name="Street" type="xs:string"/>
-                    <xs:element name="City" type="xs:string"/>
-                    <xs:element name="State" type="StateType"/>
-                    <xs:element name="Zip" type="ZipType"/>
-                  </xs:sequence>
-                  <xs:attribute name="NearestAirport" type="xs:string" use="required"/>
-                </xs:complexType>
-              </xs:element>
-            </xs:sequence>
-            <xs:attribute name="Rating" type="RatingType" use="optional"/>
-          </xs:complexType>
-        </xs:element>
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-</xs:schema>
+   <xsd:complexType name="NationalParkDetails">
+      <xsd:sequence>
+         <xsd:element name="Name" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+         <xsd:element name="Phone" type="PhoneType" minOccurs="1" maxOccurs="unbounded"/>
+         <xsd:element name="Address" type="AddressType" minOccurs="1" maxOccurs="1"/>
+      </xsd:sequence>
+      <xsd:attribute name="Rating" type="xsd:decimal" use="optional"/>
+   </xsd:complexType>
+
+   <xsd:complexType name="AddressType">
+      <xsd:sequence>
+         <xsd:element name="Number" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+         <xsd:element name="Street" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+         <xsd:element name="City" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+         <xsd:element name="State" type="StateType" minOccurs="1" maxOccurs="1"/>
+         <xsd:element name="Zip" type="ZipType" minOccurs="1" maxOccurs="1"/>
+      </xsd:sequence>
+      <xsd:attribute name="NearestAirport" type="xsd:string" use="required"/>
+   </xsd:complexType>
+
+   <xsd:simpleType name="PhoneType">
+      <xsd:restriction base="xsd:string">
+         <xsd:pattern value="\d{3}\-\d{3}\-\d{4}"/>
+      </xsd:restriction>
+   </xsd:simpleType>
+
+   <xsd:simpleType name="StateType">
+      <xsd:restriction base="xsd:string">
+         <xsd:length value="2"/>
+      </xsd:restriction>
+   </xsd:simpleType>
+
+   <xsd:simpleType name="ZipType">
+      <xsd:restriction base="xsd:string">
+         <xsd:pattern value="\d{5}"/>
+      </xsd:restriction>
+   </xsd:simpleType>
+
+</xsd:schema>
