@@ -5,7 +5,7 @@
     <Phone>928-638-7496</Phone>
     <Phone>888-297-2757</Phone>
     <Phone>866-499-2574</Phone>
-    <Address NearestAirport="Flagstaff">
+    <Address NearestAirport="FlagStaff">
       <Number>8</Number>
       <Street>S Entrance Road</Street>
       <City>Grand Canyon</City>
@@ -135,7 +135,7 @@
     <Phone>907-683-9532</Phone>
     <Phone>907-683-2294</Phone>
     <Address NearestAirport="Fairbanks International">
-      <Number>Mile 237</Number>
+      <Number>237</Number>
       <Street>George Parks Highway</Street>
       <City>Denali Park</City>
       <State>AK</State>
